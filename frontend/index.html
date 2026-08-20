@@ -1,0 +1,4474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        ZeroTrust Enterprise Security
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg: #050a12;
+            --sidebar: #07111f;
+            --panel: #0d1828;
+            --panel2: #111f33;
+            --border: #1b2c44;
+
+            --text: #e9f1fb;
+            --muted: #8fa2bb;
+            --muted2: #60738d;
+
+            --blue: #3b82f6;
+            --cyan: #06b6d4;
+            --green: #22c55e;
+            --yellow: #eab308;
+            --orange: #f97316;
+            --red: #ef4444;
+
+            --sidebar-width: 270px;
+        }
+
+        body {
+            min-height: 100vh;
+
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        #loginScreen {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 25px;
+
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 15% 20%,
+                    rgba(37,99,235,0.22),
+                    transparent 32%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(6,182,212,0.13),
+                    transparent 30%
+                ),
+                #040911;
+        }
+
+
+        .login-grid {
+            position: absolute;
+            inset: 0;
+
+            opacity: 0.05;
+
+            background-image:
+                linear-gradient(
+                    rgba(255,255,255,0.12) 1px,
+                    transparent 1px
+                ),
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.12) 1px,
+                    transparent 1px
+                );
+
+            background-size:
+                45px 45px;
+        }
+
+
+        .login-container {
+            width: 100%;
+            max-width: 500px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        .login-icon {
+            width: 78px;
+            height: 78px;
+
+            margin: 0 auto 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 22px;
+
+            font-size: 35px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            box-shadow:
+                0 20px 60px
+                rgba(37,99,235,0.30);
+        }
+
+
+        .login-brand h1 {
+            font-size: 32px;
+            margin-bottom: 7px;
+        }
+
+
+        .login-brand p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+
+        .login-card {
+            padding: 33px;
+
+            border:
+                1px solid
+                rgba(255,255,255,0.08);
+
+            border-radius: 20px;
+
+            background:
+                rgba(13,24,40,0.96);
+
+            box-shadow:
+                0 30px 90px
+                rgba(0,0,0,0.48);
+        }
+
+
+        .login-card h2 {
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+
+        .login-card > p {
+            color: var(--muted);
+
+            font-size: 12px;
+            line-height: 1.7;
+
+            margin-bottom: 24px;
+        }
+
+
+        /* =====================================================
+           FORMS
+        ===================================================== */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #afbdd0;
+
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+
+        .input {
+            width: 100%;
+
+            padding: 13px 14px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 9px;
+
+            outline: none;
+
+            background: #070e19;
+            color: white;
+
+            transition: 0.2s;
+        }
+
+
+        .input:focus {
+            border-color: var(--blue);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(59,130,246,0.10);
+        }
+
+
+        textarea.input {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+
+        .primary-button {
+            width: 100%;
+
+            padding: 13px 18px;
+
+            border: none;
+            border-radius: 9px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+
+        .primary-button:hover {
+            box-shadow:
+                0 12px 30px
+                rgba(37,99,235,0.22);
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        .primary-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none;
+        }
+
+
+        .secondary-button {
+            padding: 9px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 8px;
+
+            background:
+                var(--panel2);
+
+            color:
+                var(--muted);
+
+            font-size: 10px;
+        }
+
+
+        .secondary-button:hover {
+            color: white;
+        }
+
+
+        .danger-button {
+            padding: 9px 13px;
+
+            border:
+                1px solid
+                rgba(239,68,68,0.25);
+
+            border-radius: 8px;
+
+            background:
+                rgba(239,68,68,0.08);
+
+            color: #fca5a5;
+
+            font-size: 10px;
+        }
+
+
+        #loginMessage {
+            min-height: 20px;
+
+            margin-top: 14px;
+
+            text-align: center;
+
+            color: #f87171;
+
+            font-size: 11px;
+        }
+
+
+        .security-note {
+            margin-top: 20px;
+
+            text-align: center;
+
+            color: var(--muted2);
+
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           APPLICATION
+        ===================================================== */
+
+        #app {
+            display: none;
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+
+        .sidebar {
+            position: fixed;
+
+            width:
+                var(--sidebar-width);
+
+            top: 0;
+            bottom: 0;
+            left: 0;
+
+            z-index: 100;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 22px 15px;
+
+            background:
+                var(--sidebar);
+
+            border-right:
+                1px solid
+                var(--border);
+        }
+
+
+        .brand {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding:
+                7px 10px 22px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            margin-bottom: 18px;
+        }
+
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+
+            flex-shrink: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #0891b2
+                );
+
+            font-size: 21px;
+        }
+
+
+        .brand h2 {
+            font-size: 16px;
+        }
+
+
+        .brand span {
+            display: block;
+
+            margin-top: 4px;
+
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+            font-weight: 800;
+
+            letter-spacing: 1px;
+        }
+
+
+        .nav-label {
+            padding:
+                0 12px;
+
+            margin:
+                10px 0 8px;
+
+            color:
+                #4f6078;
+
+            font-size: 8px;
+            font-weight: 800;
+
+            letter-spacing: 1.2px;
+        }
+
+
+        .nav-item {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+
+            gap: 11px;
+
+            padding:
+                11px 13px;
+
+            margin-bottom: 5px;
+
+            border:
+                1px solid
+                transparent;
+
+            border-radius: 9px;
+
+            background: transparent;
+
+            color:
+                var(--muted);
+
+            font-size: 11px;
+            text-align: left;
+        }
+
+
+        .nav-item:hover {
+            color: white;
+
+            background:
+                var(--panel2);
+        }
+
+
+        .nav-item.active {
+            color: white;
+
+            background:
+                rgba(37,99,235,0.15);
+
+            border-color:
+                rgba(59,130,246,0.20);
+        }
+
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+        }
+
+
+        .sidebar-footer {
+            margin-top: auto;
+
+            padding:
+                16px 10px 4px;
+
+            border-top:
+                1px solid
+                var(--border);
+        }
+
+
+        .status-line {
+            display: flex;
+            align-items: center;
+
+            gap: 8px;
+
+            color:
+                var(--muted2);
+
+            font-size: 9px;
+        }
+
+
+        .green-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                var(--green);
+
+            box-shadow:
+                0 0 8px
+                rgba(34,197,94,0.7);
+        }
+
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .main {
+            margin-left:
+                var(--sidebar-width);
+
+            min-height: 100vh;
+        }
+
+
+        .topbar {
+            height: 74px;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 80;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding:
+                0 28px;
+
+            background:
+                rgba(5,10,18,0.94);
+
+            border-bottom:
+                1px solid
+                var(--border);
+        }
+
+
+        .page-heading h1 {
+            font-size: 20px;
+            margin-bottom: 3px;
+        }
+
+
+        .page-heading p {
+            color:
+                var(--muted2);
+
+            font-size: 9px;
+        }
+
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .api-status {
+            display: flex;
+            align-items: center;
+
+            gap: 7px;
+
+            padding:
+                7px 11px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 20px;
+
+            background:
+                var(--panel);
+
+            color:
+                var(--muted);
+
+            font-size: 9px;
+        }
+
+
+        .api-dot {
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                #64748b;
+        }
+
+
+        .api-dot.online {
+            background:
+                var(--green);
+        }
+
+
+        .identity-box {
+            display: flex;
+            align-items: center;
+
+            gap: 9px;
+
+            padding-left: 12px;
+
+            border-left:
+                1px solid
+                var(--border);
+        }
+
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                var(--panel2);
+
+            color:
+                #93c5fd;
+
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+
+        .identity-text strong {
+            display: block;
+            font-size: 10px;
+        }
+
+
+        .identity-text span {
+            display: block;
+
+            margin-top: 2px;
+
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            padding: 27px;
+        }
+
+
+        .section-header {
+            margin-bottom: 21px;
+        }
+
+
+        .section-header h2 {
+            font-size: 19px;
+            margin-bottom: 5px;
+        }
+
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+
+        /* =====================================================
+           CARDS
+        ===================================================== */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 16px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .stat-card {
+            padding: 20px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    var(--panel),
+                    #091421
+                );
+        }
+
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 13px;
+        }
+
+
+        .stat-label {
+            color:
+                var(--muted);
+
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+
+        .stat-icon {
+            width: 34px;
+            height: 34px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 9px;
+
+            background:
+                rgba(59,130,246,0.10);
+
+            color:
+                #60a5fa;
+        }
+
+
+        .stat-value {
+            margin-bottom: 5px;
+
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+
+        .stat-description {
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           PANELS
+        ===================================================== */
+
+        .grid-2 {
+            display: grid;
+
+            grid-template-columns:
+                1.35fr 1fr;
+
+            gap: 18px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .panel {
+            padding: 21px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 13px;
+
+            background:
+                var(--panel);
+        }
+
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 18px;
+        }
+
+
+        .panel-title h3 {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+
+        .panel-title p {
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           ZERO TRUST FLOW
+        ===================================================== */
+
+        .trust-flow {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 10px;
+        }
+
+
+        .trust-step {
+            padding: 17px 12px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            background:
+                #091421;
+        }
+
+
+        .trust-step-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+
+        .trust-step strong {
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 9px;
+        }
+
+
+        .trust-step span {
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           TABLE
+        ===================================================== */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+
+        table {
+            width: 100%;
+
+            border-collapse:
+                collapse;
+        }
+
+
+        th {
+            padding:
+                11px 12px;
+
+            border-bottom:
+                1px solid
+                var(--border);
+
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+
+            text-align: left;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                0.7px;
+        }
+
+
+        td {
+            padding:
+                13px 12px;
+
+            border-bottom:
+                1px solid
+                rgba(29,44,68,0.75);
+
+            color:
+                #b9c6d7;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           BADGES
+        ===================================================== */
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+
+            padding:
+                5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 7px;
+            font-weight: 800;
+        }
+
+
+        .badge-allow {
+            color: #86efac;
+
+            background:
+                rgba(34,197,94,0.11);
+
+            border:
+                1px solid
+                rgba(34,197,94,0.18);
+        }
+
+
+        .badge-deny {
+            color: #fca5a5;
+
+            background:
+                rgba(239,68,68,0.11);
+
+            border:
+                1px solid
+                rgba(239,68,68,0.18);
+        }
+
+
+        .badge-info {
+            color: #93c5fd;
+
+            background:
+                rgba(59,130,246,0.11);
+
+            border:
+                1px solid
+                rgba(59,130,246,0.18);
+        }
+
+
+        .badge-trusted {
+            color: #86efac;
+
+            background:
+                rgba(34,197,94,0.11);
+        }
+
+
+        .badge-untrusted {
+            color: #fde047;
+
+            background:
+                rgba(234,179,8,0.10);
+        }
+
+
+        /* =====================================================
+           INFO
+        ===================================================== */
+
+        .info-box {
+            padding: 14px;
+
+            margin-bottom: 18px;
+
+            border:
+                1px solid
+                rgba(59,130,246,0.15);
+
+            border-radius: 9px;
+
+            background:
+                rgba(59,130,246,0.05);
+
+            color:
+                #99aac0;
+
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+
+        .success-box {
+            padding: 14px;
+
+            border:
+                1px solid
+                rgba(34,197,94,0.20);
+
+            border-radius: 9px;
+
+            background:
+                rgba(34,197,94,0.06);
+
+            color:
+                #9cd6ac;
+
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+
+        .error-box {
+            padding: 14px;
+
+            border:
+                1px solid
+                rgba(239,68,68,0.20);
+
+            border-radius: 9px;
+
+            background:
+                rgba(239,68,68,0.06);
+
+            color:
+                #fca5a5;
+
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+
+        .message-box {
+            padding: 24px;
+
+            border:
+                1px dashed
+                var(--border);
+
+            border-radius: 10px;
+
+            color:
+                var(--muted);
+
+            text-align: center;
+
+            font-size: 9px;
+        }
+
+
+        /* =====================================================
+           MICROSEGMENTATION
+        ===================================================== */
+
+        .network-diagram {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            align-items: stretch;
+        }
+
+
+        .network-node {
+            padding: 22px 13px;
+
+            border:
+                1px solid
+                var(--border);
+
+            border-radius: 11px;
+
+            background:
+                #091421;
+
+            text-align: center;
+        }
+
+
+        .network-node strong {
+            display: block;
+
+            margin-top: 10px;
+            margin-bottom: 5px;
+
+            font-size: 10px;
+        }
+
+
+        .network-node span {
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        .network-node.secure {
+            border-color:
+                rgba(34,197,94,0.25);
+
+            background:
+                rgba(34,197,94,0.04);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        .footer {
+            margin-top: 25px;
+
+            padding:
+                15px 0;
+
+            border-top:
+                1px solid
+                var(--border);
+
+            display: flex;
+            justify-content: space-between;
+
+            color:
+                var(--muted2);
+
+            font-size: 8px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1150px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+            .grid-2 {
+                grid-template-columns:
+                    1fr;
+            }
+
+            .trust-flow {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+
+        }
+
+
+        @media(max-width:750px) {
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .stats-grid,
+            .network-diagram {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     LOGIN
+========================================================= -->
+
+<div id="loginScreen">
+
+    <div class="login-grid"></div>
+
+    <div class="login-container">
+
+        <div class="login-brand">
+
+            <div class="login-icon">
+                🛡
+            </div>
+
+            <h1>
+                ZeroTrust
+            </h1>
+
+            <p>
+                Enterprise Security Control Center
+            </p>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <h2>
+                Identity Verification
+            </h2>
+
+            <p>
+                Every session must authenticate before accessing
+                enterprise resources. MFA is required for protected
+                identities.
+            </p>
+
+
+            <div class="form-group">
+
+                <label>
+                    USERNAME
+                </label>
+
+                <input
+                    id="loginUsername"
+                    class="input"
+                    placeholder="Enterprise username"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    PASSWORD
+                </label>
+
+                <input
+                    id="loginPassword"
+                    class="input"
+                    type="password"
+                    placeholder="Password"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    MFA OTP
+                </label>
+
+                <input
+                    id="loginOtp"
+                    class="input"
+                    inputmode="numeric"
+                    maxlength="6"
+                    placeholder="6-digit authenticator code"
+                >
+
+            </div>
+
+
+            <button
+                id="loginButton"
+                class="primary-button"
+                onclick="login()"
+            >
+                Verify Identity
+            </button>
+
+
+            <div id="loginMessage"></div>
+
+
+            <div class="security-note">
+
+                Never Trust • Always Verify • Least Privilege
+                • MFA • Device Trust • IAM
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     APPLICATION
+========================================================= -->
+
+<div id="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡
+            </div>
+
+            <div>
+
+                <h2>
+                    ZeroTrust
+                </h2>
+
+                <span>
+                    ENTERPRISE SECURITY
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="nav-label">
+            SECURITY OPERATIONS
+        </div>
+
+
+        <button
+            class="nav-item active"
+            onclick="showSection('overview',this)"
+        >
+            <span class="nav-icon">⌂</span>
+            Security Overview
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('identity',this)"
+        >
+            <span class="nav-icon">◉</span>
+            Identity & MFA
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('devices',this)"
+        >
+            <span class="nav-icon">▣</span>
+            Device Trust
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('access',this)"
+        >
+            <span class="nav-icon">⇄</span>
+            IAM Access
+        </button>
+
+
+        <button
+            class="nav-item admin-only"
+            onclick="showSection('vault',this)"
+        >
+            <span class="nav-icon">🔒</span>
+            Secure Vault
+        </button>
+
+
+        <div class="nav-label">
+            MONITORING
+        </div>
+
+
+        <button
+            class="nav-item audit-role"
+            onclick="showSection('monitoring',this)"
+        >
+            <span class="nav-icon">⚠</span>
+            Threat Monitoring
+        </button>
+
+
+        <button
+            class="nav-item audit-role"
+            onclick="showSection('audit',this)"
+        >
+            <span class="nav-icon">≡</span>
+            Audit Logs
+        </button>
+
+
+        <button
+            class="nav-item"
+            onclick="showSection('network',this)"
+        >
+            <span class="nav-icon">◎</span>
+            Micro-Segmentation
+        </button>
+
+
+        <div class="sidebar-footer">
+
+            <div class="status-line">
+
+                <span class="green-dot"></span>
+
+                Zero Trust enforcement active
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <h1 id="pageTitle">
+                    Security Overview
+                </h1>
+
+                <p id="pageSubtitle">
+                    Zero Trust enterprise security posture
+                </p>
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <div class="api-status">
+
+                    <span
+                        id="apiDot"
+                        class="api-dot"
+                    ></span>
+
+                    <span id="apiStatusText">
+                        Checking API
+                    </span>
+
+                </div>
+
+
+                <div class="identity-box">
+
+                    <div
+                        id="avatar"
+                        class="avatar"
+                    >
+                        U
+                    </div>
+
+                    <div class="identity-text">
+
+                        <strong id="userName">
+                            User
+                        </strong>
+
+                        <span id="userRole">
+                            role
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="danger-button"
+                    onclick="logout()"
+                >
+                    Sign Out
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <div class="content">
+
+
+            <!-- =================================================
+                 OVERVIEW
+            ================================================= -->
+
+            <section id="overview">
+
+
+                <div class="stats-grid">
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                SECURITY EVENTS
+                            </span>
+
+                            <div class="stat-icon">
+                                ◎
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="totalEvents"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                        <div class="stat-description">
+                            Recorded enterprise security events
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                ALLOWED
+                            </span>
+
+                            <div class="stat-icon">
+                                ✓
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="allowedEvents"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                        <div class="stat-description">
+                            Authorized Zero Trust decisions
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                DENIED
+                            </span>
+
+                            <div class="stat-icon">
+                                ✕
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="deniedEvents"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                        <div class="stat-description">
+                            Requests blocked by security policy
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-top">
+
+                            <span class="stat-label">
+                                POLICY VIOLATIONS
+                            </span>
+
+                            <div class="stat-icon">
+                                ⚠
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="policyDenials"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                        <div class="stat-description">
+                            IAM policy access denials
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Zero Trust Decision Flow
+                            </h3>
+
+                            <p>
+                                Continuous verification before access
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="trust-flow">
+
+
+                        <div class="trust-step">
+
+                            <div class="trust-step-icon">
+                                👤
+                            </div>
+
+                            <strong>
+                                Identity
+                            </strong>
+
+                            <span>
+                                JWT authentication
+                            </span>
+
+                        </div>
+
+
+                        <div class="trust-step">
+
+                            <div class="trust-step-icon">
+                                🔑
+                            </div>
+
+                            <strong>
+                                MFA
+                            </strong>
+
+                            <span>
+                                TOTP verification
+                            </span>
+
+                        </div>
+
+
+                        <div class="trust-step">
+
+                            <div class="trust-step-icon">
+                                💻
+                            </div>
+
+                            <strong>
+                                Device Trust
+                            </strong>
+
+                            <span>
+                                Device verification
+                            </span>
+
+                        </div>
+
+
+                        <div class="trust-step">
+
+                            <div class="trust-step-icon">
+                                ⚙
+                            </div>
+
+                            <strong>
+                                IAM Policy
+                            </strong>
+
+                            <span>
+                                Role + resource + action
+                            </span>
+
+                        </div>
+
+
+                        <div class="trust-step">
+
+                            <div class="trust-step-icon">
+                                ✓
+                            </div>
+
+                            <strong>
+                                Decision
+                            </strong>
+
+                            <span>
+                                ALLOW / DENY
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <br>
+
+
+                <div class="grid-2">
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div class="panel-title">
+
+                                <h3>
+                                    Identity Security
+                                </h3>
+
+                                <p>
+                                    Current authenticated session
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <table>
+
+                            <tbody>
+
+                                <tr>
+                                    <td>Username</td>
+                                    <td id="profileUsername">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Role</td>
+                                    <td id="profileRole">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>MFA</td>
+                                    <td id="profileMfa">—</td>
+                                </tr>
+
+                                <tr>
+                                    <td>Account</td>
+                                    <td id="profileStatus">—</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div class="panel-title">
+
+                                <h3>
+                                    Security Architecture
+                                </h3>
+
+                                <p>
+                                    Enterprise protection controls
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="success-box">
+
+                            ✓ JWT Authentication<br>
+                            ✓ TOTP Multi-Factor Authentication<br>
+                            ✓ Role-Based Access Control<br>
+                            ✓ Database-Driven IAM Policies<br>
+                            ✓ Device Trust Verification<br>
+                            ✓ Encrypted Sensitive Data<br>
+                            ✓ Docker Micro-Segmentation<br>
+                            ✓ Security Audit Logging
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 IDENTITY
+            ================================================= -->
+
+            <section
+                id="identity"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Identity & MFA
+                    </h2>
+
+                    <p>
+                        Authentication assurance and enterprise identity
+                    </p>
+
+                </div>
+
+
+                <div class="grid-2">
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Current Identity
+                            </h3>
+
+                            <p>
+                                Verified user information
+                            </p>
+
+                        </div>
+
+                        <br>
+
+                        <div id="identityDetails">
+                            Loading...
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Authentication Controls
+                            </h3>
+
+                            <p>
+                                Zero Trust identity assurance
+                            </p>
+
+                        </div>
+
+                        <br>
+
+                        <div class="info-box">
+
+                            Access is based on verified identity rather
+                            than network location. Protected accounts
+                            require password authentication, TOTP MFA,
+                            short-lived JWT authorization and policy
+                            validation.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 DEVICES
+            ================================================= -->
+
+            <section
+                id="devices"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Device Trust
+                    </h2>
+
+                    <p>
+                        Register and evaluate enterprise devices
+                    </p>
+
+                </div>
+
+
+                <div class="grid-2">
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Register Device
+                            </h3>
+
+                            <p>
+                                New devices start as untrusted
+                            </p>
+
+                        </div>
+
+                        <br>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                DEVICE ID
+                            </label>
+
+                            <input
+                                id="deviceId"
+                                class="input"
+                                value="AKRAM-PC-01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                DEVICE NAME
+                            </label>
+
+                            <input
+                                id="deviceName"
+                                class="input"
+                                placeholder="Enterprise Windows Laptop"
+                            >
+
+                        </div>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="registerDevice()"
+                        >
+                            Register Device
+                        </button>
+
+
+                        <br><br>
+
+                        <div id="deviceActionResult"></div>
+
+                    </div>
+
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div class="panel-title">
+
+                                <h3>
+                                    My Devices
+                                </h3>
+
+                                <p>
+                                    Device trust inventory
+                                </p>
+
+                            </div>
+
+                            <button
+                                class="secondary-button"
+                                onclick="loadDevices()"
+                            >
+                                ↻ Refresh
+                            </button>
+
+                        </div>
+
+
+                        <div id="devicesList">
+                            Loading...
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="panel admin-only"
+                >
+
+                    <div class="panel-title">
+
+                        <h3>
+                            Administrator Device Approval
+                        </h3>
+
+                        <p>
+                            Approve a registered device as trusted
+                        </p>
+
+                    </div>
+
+                    <br>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            DEVICE ID TO TRUST
+                        </label>
+
+                        <input
+                            id="trustDeviceId"
+                            class="input"
+                            value="AKRAM-PC-01"
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="primary-button"
+                        onclick="trustDevice()"
+                    >
+                        Mark Device as Trusted
+                    </button>
+
+                    <br><br>
+
+                    <div id="trustDeviceResult"></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 IAM ACCESS
+            ================================================= -->
+
+            <section
+                id="access"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        IAM Access Verification
+                    </h2>
+
+                    <p>
+                        Test Zero Trust access decisions
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            DEVICE ID
+                        </label>
+
+                        <input
+                            id="accessDeviceId"
+                            class="input"
+                            value="AKRAM-PC-01"
+                        >
+
+                    </div>
+
+
+                    <div class="grid-2">
+
+
+                        <button
+                            class="primary-button"
+                            onclick="testAccess('employee')"
+                        >
+                            Test Employee Portal
+                        </button>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="testAccess('logs')"
+                        >
+                            Test Security Logs
+                        </button>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="testAccess('admin')"
+                        >
+                            Test Admin Console
+                        </button>
+
+                    </div>
+
+
+                    <br>
+
+                    <div id="accessResult">
+
+                        <div class="message-box">
+
+                            Select a protected resource to test
+                            the IAM policy engine.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 VAULT
+            ================================================= -->
+
+            <section
+                id="vault"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Encrypted Enterprise Vault
+                    </h2>
+
+                    <p>
+                        Sensitive information protected using encryption at rest
+                    </p>
+
+                </div>
+
+
+                <div class="grid-2">
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Store Confidential Record
+                            </h3>
+
+                            <p>
+                                Data is encrypted before database storage
+                            </p>
+
+                        </div>
+
+                        <br>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                TRUSTED DEVICE ID
+                            </label>
+
+                            <input
+                                id="vaultDeviceId"
+                                class="input"
+                                value="AKRAM-PC-01"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                TITLE
+                            </label>
+
+                            <input
+                                id="vaultTitle"
+                                class="input"
+                                value="Enterprise Security Plan"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                CLASSIFICATION
+                            </label>
+
+                            <select
+                                id="vaultClassification"
+                                class="input"
+                            >
+                                <option>CONFIDENTIAL</option>
+                                <option>RESTRICTED</option>
+                                <option>INTERNAL</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                SENSITIVE DATA
+                            </label>
+
+                            <textarea
+                                id="vaultData"
+                                class="input"
+                            >CONFIDENTIAL: Internal Zero Trust security strategy for the enterprise.</textarea>
+
+                        </div>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="storeVaultRecord()"
+                        >
+                            Encrypt & Store Record
+                        </button>
+
+
+                        <br><br>
+
+                        <div id="vaultStoreResult"></div>
+
+                    </div>
+
+
+
+                    <div class="panel">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Retrieve Secure Record
+                            </h3>
+
+                            <p>
+                                IAM authorization before decryption
+                            </p>
+
+                        </div>
+
+                        <br>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                RECORD ID
+                            </label>
+
+                            <input
+                                id="vaultRecordId"
+                                class="input"
+                                type="number"
+                                value="1"
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                TRUSTED DEVICE ID
+                            </label>
+
+                            <input
+                                id="vaultReadDeviceId"
+                                class="input"
+                                value="AKRAM-PC-01"
+                            >
+
+                        </div>
+
+
+                        <button
+                            class="primary-button"
+                            onclick="readVaultRecord()"
+                        >
+                            Authorize & Decrypt
+                        </button>
+
+
+                        <br><br>
+
+                        <div id="vaultReadResult"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 MONITORING
+            ================================================= -->
+
+            <section
+                id="monitoring"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Threat Monitoring
+                    </h2>
+
+                    <p>
+                        Zero Trust security analytics
+                    </p>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-label">
+                            LOGIN FAILURES
+                        </div>
+
+                        <div
+                            id="monitorLoginFailures"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-label">
+                            POLICY DENIALS
+                        </div>
+
+                        <div
+                            id="monitorPolicyDenials"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-label">
+                            DENIED EVENTS
+                        </div>
+
+                        <div
+                            id="monitorDenied"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-label">
+                            ALLOWED EVENTS
+                        </div>
+
+                        <div
+                            id="monitorAllowed"
+                            class="stat-value"
+                        >
+                            -
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="info-box">
+
+                        Insider-threat simulation demonstrates that
+                        authenticated employees are still denied from
+                        unauthorized resources. External identities without
+                        valid authentication are denied before reaching
+                        protected enterprise services.
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 AUDIT LOG
+            ================================================= -->
+
+            <section
+                id="audit"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Security Audit Logs
+                    </h2>
+
+                    <p>
+                        Authentication, IAM and device security events
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div class="panel-title">
+
+                            <h3>
+                                Security Events
+                            </h3>
+
+                            <p>
+                                Latest recorded security activity
+                            </p>
+
+                        </div>
+
+                        <button
+                            class="secondary-button"
+                            onclick="loadAuditLogs()"
+                        >
+                            ↻ Refresh
+                        </button>
+
+                    </div>
+
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Event</th>
+                                    <th>Resource</th>
+                                    <th>Action</th>
+                                    <th>Decision</th>
+                                    <th>Device</th>
+                                    <th>Time</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="auditTable">
+
+                                <tr>
+                                    <td colspan="7">
+                                        Load audit records.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =================================================
+                 NETWORK
+            ================================================= -->
+
+            <section
+                id="network"
+                class="hidden"
+            >
+
+                <div class="section-header">
+
+                    <h2>
+                        Docker Micro-Segmentation
+                    </h2>
+
+                    <p>
+                        Segmented enterprise security architecture
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+
+                    <div class="network-diagram">
+
+
+                        <div class="network-node">
+
+                            🌐
+
+                            <strong>
+                                External User
+                            </strong>
+
+                            <span>
+                                Windows Host
+                            </span>
+
+                        </div>
+
+
+                        <div class="network-node">
+
+                            🚪
+
+                            <strong>
+                                Nginx Gateway
+                            </strong>
+
+                            <span>
+                                Published :8080
+                            </span>
+
+                        </div>
+
+
+                        <div class="network-node">
+
+                            ⚙
+
+                            <strong>
+                                FastAPI
+                            </strong>
+
+                            <span>
+                                Edge + Secure Network
+                            </span>
+
+                        </div>
+
+
+                        <div class="network-node secure">
+
+                            🔒
+
+                            <strong>
+                                Protected Service
+                            </strong>
+
+                            <span>
+                                Internal :9000
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <br>
+
+
+                    <div class="success-box">
+
+                        ✓ Gateway reachable from host<br>
+                        ✓ API reachable through gateway<br>
+                        ✓ Protected service port not published<br>
+                        ✓ FastAPI container can reach protected service<br>
+                        ✓ secure_network configured as internal
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <footer class="footer">
+
+                <span>
+                    ZeroTrust Enterprise Security Lab
+                </span>
+
+                <span id="lastUpdated">
+                    Last synchronized: —
+                </span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+    // =========================================================
+    // CONFIG
+    // =========================================================
+
+    const API =
+        window.location.origin;
+
+
+    let currentUser = null;
+
+
+    // =========================================================
+    // UTILITIES
+    // =========================================================
+
+    function token() {
+
+        return sessionStorage.getItem(
+            "zt_token"
+        );
+
+    }
+
+
+    function authHeaders(
+        extra = {}
+    ) {
+
+        return {
+
+            "Content-Type":
+                "application/json",
+
+            "Authorization":
+                "Bearer " + token(),
+
+            ...extra
+
+        };
+
+    }
+
+
+    async function parseResponse(
+        response
+    ) {
+
+        const text =
+            await response.text();
+
+
+        if (!text)
+            return {};
+
+
+        try {
+
+            return JSON.parse(
+                text
+            );
+
+        }
+
+        catch {
+
+            return {
+                detail: text
+            };
+
+        }
+
+    }
+
+
+    function escapeHTML(
+        value
+    ) {
+
+        if (
+            value === null ||
+            value === undefined
+        ) {
+
+            return "";
+
+        }
+
+
+        return String(value)
+
+            .replaceAll("&","&amp;")
+
+            .replaceAll("<","&lt;")
+
+            .replaceAll(">","&gt;")
+
+            .replaceAll('"',"&quot;")
+
+            .replaceAll("'","&#039;");
+
+    }
+
+
+    function logout() {
+
+        sessionStorage.clear();
+
+        currentUser = null;
+
+        document.getElementById(
+            "app"
+        ).style.display =
+            "none";
+
+        document.getElementById(
+            "loginScreen"
+        ).style.display =
+            "flex";
+
+        document.getElementById(
+            "loginMessage"
+        ).textContent =
+            "Signed out securely.";
+
+    }
+
+
+    function unauthorized() {
+
+        logout();
+
+        document.getElementById(
+            "loginMessage"
+        ).textContent =
+            "Session expired. Authenticate again.";
+
+    }
+
+
+    // =========================================================
+    // LOGIN
+    // =========================================================
+
+    async function login() {
+
+        const username =
+            document.getElementById(
+                "loginUsername"
+            ).value.trim();
+
+
+        const password =
+            document.getElementById(
+                "loginPassword"
+            ).value;
+
+
+        const otp =
+            document.getElementById(
+                "loginOtp"
+            ).value.trim();
+
+
+        const message =
+            document.getElementById(
+                "loginMessage"
+            );
+
+
+        const button =
+            document.getElementById(
+                "loginButton"
+            );
+
+
+        message.textContent =
+            "";
+
+
+        if (!username || !password) {
+
+            message.textContent =
+                "Username and password are required.";
+
+            return;
+
+        }
+
+
+        const payload = {
+
+            username:
+                username,
+
+            password:
+                password
+
+        };
+
+
+        if (otp) {
+
+            payload.otp =
+                otp;
+
+        }
+
+
+        try {
+
+            button.disabled =
+                true;
+
+            button.textContent =
+                "Verifying Identity...";
+
+
+            const response =
+                await fetch(
+                    API +
+                    "/api/auth/login",
+                    {
+
+                        method:
+                            "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                                "application/json"
+
+                        },
+
+                        body:
+                            JSON.stringify(
+                                payload
+                            )
+
+                    }
+                );
+
+
+            const data =
+                await parseResponse(
+                    response
+                );
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.detail ||
+                    "Authentication failed"
+                );
+
+            }
+
+
+            sessionStorage.setItem(
+                "zt_token",
+                data.access_token
+            );
+
+
+            await openApplication();
+
+        }
+
+        catch(error) {
+
+            message.textContent =
+                error.message;
+
+        }
+
+        finally {
+
+            button.disabled =
+                false;
+
+            button.textContent =
+                "Verify Identity";
+
+        }
+
+    }
+
+
+    // =========================================================
+    // OPEN APP
+    // =========================================================
+
+    async function openApplication() {
+
+        const response =
+            await fetch(
+                API +
+                "/api/auth/me",
+                {
+                    headers:
+                        authHeaders()
+                }
+            );
+
+
+        if (!response.ok) {
+
+            unauthorized();
+
+            return;
+
+        }
+
+
+        currentUser =
+            await parseResponse(
+                response
+            );
+
+
+        document.getElementById(
+            "loginScreen"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "app"
+        ).style.display =
+            "block";
+
+
+        document.getElementById(
+            "userName"
+        ).textContent =
+            currentUser.username;
+
+
+        document.getElementById(
+            "userRole"
+        ).textContent =
+            currentUser.role.toUpperCase();
+
+
+        document.getElementById(
+            "avatar"
+        ).textContent =
+            currentUser.username
+                .charAt(0)
+                .toUpperCase();
+
+
+        applyRoleUI();
+
+        await loadProfile();
+
+        await checkHealth();
+
+        await loadSecuritySummary();
+
+        await loadDevices();
+
+    }
+
+
+    // =========================================================
+    // ROLE UI
+    // =========================================================
+
+    function applyRoleUI() {
+
+        const role =
+            currentUser.role;
+
+
+        document
+            .querySelectorAll(
+                ".admin-only"
+            )
+            .forEach(
+                element => {
+
+                    element.classList.toggle(
+                        "hidden",
+                        role !== "admin"
+                    );
+
+                }
+            );
+
+
+        document
+            .querySelectorAll(
+                ".audit-role"
+            )
+            .forEach(
+                element => {
+
+                    element.classList.toggle(
+                        "hidden",
+                        ![
+                            "admin",
+                            "auditor"
+                        ].includes(role)
+                    );
+
+                }
+            );
+
+    }
+
+
+    // =========================================================
+    // HEALTH
+    // =========================================================
+
+    async function checkHealth() {
+
+        try {
+
+            const response =
+                await fetch(
+                    API +
+                    "/health"
+                );
+
+
+            if (!response.ok)
+                throw new Error();
+
+
+            document.getElementById(
+                "apiDot"
+            ).classList.add(
+                "online"
+            );
+
+
+            document.getElementById(
+                "apiStatusText"
+            ).textContent =
+                "API Online";
+
+        }
+
+        catch {
+
+            document.getElementById(
+                "apiDot"
+            ).classList.remove(
+                "online"
+            );
+
+
+            document.getElementById(
+                "apiStatusText"
+            ).textContent =
+                "API Offline";
+
+        }
+
+    }
+
+
+    // =========================================================
+    // PROFILE
+    // =========================================================
+
+    async function loadProfile() {
+
+        document.getElementById(
+            "profileUsername"
+        ).textContent =
+            currentUser.username;
+
+
+        document.getElementById(
+            "profileRole"
+        ).textContent =
+            currentUser.role.toUpperCase();
+
+
+        document.getElementById(
+            "profileMfa"
+        ).innerHTML =
+            currentUser.mfa_enabled
+
+            ? `<span class="badge badge-allow">ENABLED</span>`
+
+            : `<span class="badge badge-deny">DISABLED</span>`;
+
+
+        document.getElementById(
+            "profileStatus"
+        ).innerHTML =
+            currentUser.is_active
+
+            ? `<span class="badge badge-allow">ACTIVE</span>`
+
+            : `<span class="badge badge-deny">DISABLED</span>`;
+
+
+        document.getElementById(
+            "identityDetails"
+        ).innerHTML = `
+
+            <table>
+
+                <tbody>
+
+                    <tr>
+                        <td>User ID</td>
+                        <td>${currentUser.id}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Username</td>
+                        <td>${escapeHTML(currentUser.username)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Email</td>
+                        <td>${escapeHTML(currentUser.email)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>Role</td>
+                        <td>${escapeHTML(currentUser.role)}</td>
+                    </tr>
+
+                    <tr>
+                        <td>MFA</td>
+
+                        <td>
+
+                            ${
+                                currentUser.mfa_enabled
+                                ? "Enabled"
+                                : "Disabled"
+                            }
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        `;
+
+    }
+
+
+    // =========================================================
+    // SECURITY SUMMARY
+    // =========================================================
+
+    async function loadSecuritySummary() {
+
+        if (
+            ![
+                "admin",
+                "auditor"
+            ].includes(
+                currentUser.role
+            )
+        ) {
+
+            document.getElementById(
+                "totalEvents"
+            ).textContent =
+                "—";
+
+            document.getElementById(
+                "allowedEvents"
+            ).textContent =
+                "—";
+
+            document.getElementById(
+                "deniedEvents"
+            ).textContent =
+                "—";
+
+            document.getElementById(
+                "policyDenials"
+            ).textContent =
+                "—";
+
+            return;
+
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    API +
+                    "/api/security/summary",
+                    {
+                        headers:
+                            authHeaders()
+                    }
+                );
+
+
+            if (
+                response.status ===
+                401
+            ) {
+
+                unauthorized();
+                return;
+
+            }
+
+
+            const data =
+                await parseResponse(
+                    response
+                );
+
+
+            if (!response.ok)
+                throw new Error(
+                    data.detail
+                );
+
+
+            document.getElementById(
+                "totalEvents"
+            ).textContent =
+                data.total_security_events;
+
+
+            document.getElementById(
+                "allowedEvents"
+            ).textContent =
+                data.allowed_events;
+
+
+            document.getElementById(
+                "deniedEvents"
+            ).textContent =
+                data.denied_events;
+
+
+            document.getElementById(
+                "policyDenials"
+            ).textContent =
+                data.zero_trust_policy_denials;
+
+
+            document.getElementById(
+                "monitorLoginFailures"
+            ).textContent =
+                data.login_failures;
+
+
+            document.getElementById(
+                "monitorPolicyDenials"
+            ).textContent =
+                data.zero_trust_policy_denials;
+
+
+            document.getElementById(
+                "monitorDenied"
+            ).textContent =
+                data.denied_events;
+
+
+            document.getElementById(
+                "monitorAllowed"
+            ).textContent =
+                data.allowed_events;
+
+
+            document.getElementById(
+                "lastUpdated"
+            ).textContent =
+                "Last synchronized: " +
+                new Date().toLocaleString();
+
+        }
+
+        catch(error) {
+
+            console.error(
+                error
+            );
+
+        }
+
+    }
+
+
+    // =========================================================
+    // DEVICES
+    // =========================================================
+
+    async function loadDevices() {
+
+        const container =
+            document.getElementById(
+                "devicesList"
+            );
+
+
+        try {
+
+            const response =
+                await fetch(
+                    API +
+                    "/api/devices/my",
+                    {
+                        headers:
+                            authHeaders()
+                    }
+                );
+
+
+            const data =
+                await parseResponse(
+                    response
+                );
+
+
+            if (!response.ok) {
+
+                container.innerHTML =
+                    `<div class="error-box">
+                        ${escapeHTML(data.detail)}
+                    </div>`;
+
+                return;
+
+            }
+
+
+            if (!data.length) {
+
+                container.innerHTML =
+                    `<div class="message-box">
+                        No registered devices.
+                    </div>`;
+
+                return;
+
+            }
+
+
+            container.innerHTML =
+                data.map(
+                    device => `
+
+                        <div
+                            style="
+                                padding:14px 0;
+                                border-bottom:1px solid var(--border);
+                            "
+                        >
+
+                            <strong
+                                style="
+                                    font-size:10px;
+                                "
+                            >
+                                ${escapeHTML(device.device_name)}
+                            </strong>
+
+                            <div
+                                style="
+                                    margin-top:5px;
+                                    color:var(--muted);
+                                    font-size:8px;
+                                "
+                            >
+                                ${escapeHTML(device.device_id)}
+                            </div>
+
+                            <div
+                                style="
+                                    margin-top:8px;
+                                "
+                            >
+
+                                <span
+                                    class="
+                                        badge
+                                        ${
+                                            device.trust_status ===
+                                            "trusted"
+
+                                            ? "badge-trusted"
+
+                                            : "badge-untrusted"
+                                        }
+                                    "
+                                >
+
+                                    ${escapeHTML(
+                                        device.trust_status
+                                    ).toUpperCase()}
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    `
+                ).join("");
+
+        }
+
+        catch(error) {
+
+            container.innerHTML =
+                `<div class="error-box">
+                    ${escapeHTML(error.message)}
+                </div>`;
+
+        }
+
+    }
+
+
+    async function registerDevice() {
+
+        const id =
+            document.getElementById(
+                "deviceId"
+            ).value.trim();
+
+
+        const name =
+            document.getElementById(
+                "deviceName"
+            ).value.trim();
+
+
+        const result =
+            document.getElementById(
+                "deviceActionResult"
+            );
+
+
+        if (!id || !name) {
+
+            result.innerHTML =
+                `<div class="error-box">
+                    Enter device ID and device name.
+                </div>`;
+
+            return;
+
+        }
+
+
+        const response =
+            await fetch(
+                API +
+                "/api/devices/register",
+                {
+
+                    method:
+                        "POST",
+
+                    headers:
+                        authHeaders(),
+
+                    body:
+                        JSON.stringify(
+                            {
+                                device_id:id,
+                                device_name:name
+                            }
+                        )
+
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        result.innerHTML =
+            response.ok
+
+            ? `<div class="success-box">
+                    Device ${escapeHTML(data.device_id)}
+                    registered as
+                    ${escapeHTML(data.trust_status)}.
+               </div>`
+
+            : `<div class="error-box">
+                    ${escapeHTML(data.detail)}
+               </div>`;
+
+
+        if (response.ok)
+            loadDevices();
+
+    }
+
+
+    async function trustDevice() {
+
+        const deviceId =
+            document.getElementById(
+                "trustDeviceId"
+            ).value.trim();
+
+
+        const result =
+            document.getElementById(
+                "trustDeviceResult"
+            );
+
+
+        const response =
+            await fetch(
+                API +
+                "/api/devices/" +
+                encodeURIComponent(deviceId) +
+                "/trust",
+                {
+
+                    method:
+                        "POST",
+
+                    headers:
+                        authHeaders()
+
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        result.innerHTML =
+            response.ok
+
+            ? `<div class="success-box">
+                    Device marked as trusted.
+               </div>`
+
+            : `<div class="error-box">
+                    ${escapeHTML(data.detail)}
+               </div>`;
+
+
+        if (response.ok)
+            loadDevices();
+
+    }
+
+
+    // =========================================================
+    // IAM ACCESS
+    // =========================================================
+
+    async function testAccess(
+        type
+    ) {
+
+        const device =
+            document.getElementById(
+                "accessDeviceId"
+            ).value.trim();
+
+
+        const result =
+            document.getElementById(
+                "accessResult"
+            );
+
+
+        const endpoints = {
+
+            employee:
+                "/api/zero-trust/employee-data",
+
+            logs:
+                "/api/zero-trust/security-logs",
+
+            admin:
+                "/api/zero-trust/admin-console"
+
+        };
+
+
+        const response =
+            await fetch(
+                API +
+                endpoints[type],
+                {
+
+                    headers:
+                        authHeaders(
+                            {
+                                "X-Device-ID":
+                                    device
+                            }
+                        )
+
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        if (response.ok) {
+
+            result.innerHTML = `
+
+                <div class="success-box">
+
+                    <strong>
+                        ACCESS ALLOWED
+                    </strong>
+
+                    <br><br>
+
+                    Resource:
+                    ${escapeHTML(
+                        data.zero_trust?.resource
+                    )}
+
+                    <br>
+
+                    Action:
+                    ${escapeHTML(
+                        data.zero_trust?.action
+                    )}
+
+                    <br>
+
+                    Policy:
+                    ${escapeHTML(
+                        data.zero_trust?.policy
+                    )}
+
+                    <br>
+
+                    Role:
+                    ${escapeHTML(
+                        data.zero_trust?.role
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+        else {
+
+            result.innerHTML = `
+
+                <div class="error-box">
+
+                    <strong>
+                        ACCESS DENIED
+                    </strong>
+
+                    <br><br>
+
+                    ${escapeHTML(
+                        data.detail ||
+                        "Zero Trust policy denied access"
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+
+        loadSecuritySummary();
+
+    }
+
+
+    // =========================================================
+    // VAULT
+    // =========================================================
+
+    async function storeVaultRecord() {
+
+        const device =
+            document.getElementById(
+                "vaultDeviceId"
+            ).value.trim();
+
+
+        const title =
+            document.getElementById(
+                "vaultTitle"
+            ).value.trim();
+
+
+        const classification =
+            document.getElementById(
+                "vaultClassification"
+            ).value;
+
+
+        const dataValue =
+            document.getElementById(
+                "vaultData"
+            ).value;
+
+
+        const result =
+            document.getElementById(
+                "vaultStoreResult"
+            );
+
+
+        const response =
+            await fetch(
+                API +
+                "/api/secure-vault",
+                {
+
+                    method:
+                        "POST",
+
+                    headers:
+                        authHeaders(
+                            {
+                                "X-Device-ID":
+                                    device
+                            }
+                        ),
+
+                    body:
+                        JSON.stringify(
+                            {
+
+                                title:
+                                    title,
+
+                                data:
+                                    dataValue,
+
+                                classification:
+                                    classification
+
+                            }
+                        )
+
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        if (response.ok) {
+
+            document.getElementById(
+                "vaultRecordId"
+            ).value =
+                data.record_id;
+
+
+            result.innerHTML = `
+
+                <div class="success-box">
+
+                    Sensitive data encrypted and stored.
+
+                    <br>
+
+                    Record ID:
+                    ${data.record_id}
+
+                    <br>
+
+                    Classification:
+                    ${escapeHTML(
+                        data.classification
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+        else {
+
+            result.innerHTML = `
+
+                <div class="error-box">
+
+                    ${escapeHTML(
+                        data.detail
+                    )}
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    async function readVaultRecord() {
+
+        const id =
+            document.getElementById(
+                "vaultRecordId"
+            ).value;
+
+
+        const device =
+            document.getElementById(
+                "vaultReadDeviceId"
+            ).value.trim();
+
+
+        const result =
+            document.getElementById(
+                "vaultReadResult"
+            );
+
+
+        const response =
+            await fetch(
+                API +
+                "/api/secure-vault/" +
+                id,
+                {
+
+                    headers:
+                        authHeaders(
+                            {
+                                "X-Device-ID":
+                                    device
+                            }
+                        )
+
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        if (response.ok) {
+
+            result.innerHTML = `
+
+                <div class="success-box">
+
+                    <strong>
+                        Authorized Decryption Successful
+                    </strong>
+
+                    <br><br>
+
+                    Title:
+                    ${escapeHTML(data.title)}
+
+                    <br>
+
+                    Classification:
+                    ${escapeHTML(data.classification)}
+
+                    <br><br>
+
+                    Data:
+
+                    <br>
+
+                    ${escapeHTML(data.data)}
+
+                </div>
+
+            `;
+
+        }
+
+        else {
+
+            result.innerHTML = `
+
+                <div class="error-box">
+
+                    ${escapeHTML(data.detail)}
+
+                </div>
+
+            `;
+
+        }
+
+    }
+
+
+    // =========================================================
+    // AUDIT
+    // =========================================================
+
+    async function loadAuditLogs() {
+
+        const table =
+            document.getElementById(
+                "auditTable"
+            );
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td colspan="7">
+                    Loading...
+                </td>
+
+            </tr>
+
+        `;
+
+
+        const response =
+            await fetch(
+                API +
+                "/api/audit-logs",
+                {
+                    headers:
+                        authHeaders()
+                }
+            );
+
+
+        const data =
+            await parseResponse(
+                response
+            );
+
+
+        if (!response.ok) {
+
+            table.innerHTML = `
+
+                <tr>
+
+                    <td colspan="7">
+
+                        ${escapeHTML(
+                            data.detail
+                        )}
+
+                    </td>
+
+                </tr>
+
+            `;
+
+            return;
+
+        }
+
+
+        table.innerHTML =
+            data.map(
+                log => `
+
+                    <tr>
+
+                        <td>
+                            #${log.id}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(log.event_type)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(log.resource)}
+                        </td>
+
+                        <td>
+                            ${escapeHTML(log.action)}
+                        </td>
+
+                        <td>
+
+                            <span
+                                class="
+                                    badge
+                                    ${
+                                        log.decision === "ALLOW"
+
+                                        ? "badge-allow"
+
+                                        : log.decision === "DENY"
+
+                                            ? "badge-deny"
+
+                                            : "badge-info"
+                                    }
+                                "
+                            >
+
+                                ${escapeHTML(log.decision)}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ${escapeHTML(log.device_id || "—")}
+                        </td>
+
+                        <td>
+                            ${
+                                log.timestamp
+
+                                ? new Date(
+                                    log.timestamp
+                                  ).toLocaleString()
+
+                                : "—"
+                            }
+                        </td>
+
+                    </tr>
+
+                `
+            ).join("");
+
+    }
+
+
+    // =========================================================
+    // NAVIGATION
+    // =========================================================
+
+    function showSection(
+        name,
+        button
+    ) {
+
+        const sections = [
+
+            "overview",
+            "identity",
+            "devices",
+            "access",
+            "vault",
+            "monitoring",
+            "audit",
+            "network"
+
+        ];
+
+
+        sections.forEach(
+            section => {
+
+                document.getElementById(
+                    section
+                ).classList.toggle(
+                    "hidden",
+                    section !== name
+                );
+
+            }
+        );
+
+
+        document
+            .querySelectorAll(
+                ".nav-item"
+            )
+            .forEach(
+                item =>
+                    item.classList.remove(
+                        "active"
+                    )
+            );
+
+
+        if (button)
+            button.classList.add(
+                "active"
+            );
+
+
+        const titles = {
+
+            overview:
+                [
+                    "Security Overview",
+                    "Zero Trust enterprise security posture"
+                ],
+
+            identity:
+                [
+                    "Identity & MFA",
+                    "Continuous identity assurance"
+                ],
+
+            devices:
+                [
+                    "Device Trust",
+                    "Device identity and trust verification"
+                ],
+
+            access:
+                [
+                    "IAM Access Verification",
+                    "Default-deny authorization policy"
+                ],
+
+            vault:
+                [
+                    "Encrypted Enterprise Vault",
+                    "Protected confidential information"
+                ],
+
+            monitoring:
+                [
+                    "Threat Monitoring",
+                    "Security events and policy violations"
+                ],
+
+            audit:
+                [
+                    "Security Audit Logs",
+                    "Enterprise security event history"
+                ],
+
+            network:
+                [
+                    "Micro-Segmentation",
+                    "Docker network isolation architecture"
+                ]
+
+        };
+
+
+        document.getElementById(
+            "pageTitle"
+        ).textContent =
+            titles[name][0];
+
+
+        document.getElementById(
+            "pageSubtitle"
+        ).textContent =
+            titles[name][1];
+
+
+        if (
+            name ===
+            "devices"
+        )
+            loadDevices();
+
+
+        if (
+            name ===
+            "audit"
+        )
+            loadAuditLogs();
+
+
+        if (
+            name ===
+            "monitoring"
+        )
+            loadSecuritySummary();
+
+    }
+
+
+    // =========================================================
+    // RESTORE SESSION
+    // =========================================================
+
+    async function restoreSession() {
+
+        if (!token())
+            return;
+
+
+        try {
+
+            await openApplication();
+
+        }
+
+        catch {
+
+            sessionStorage.clear();
+
+        }
+
+    }
+
+
+    // =========================================================
+    // ENTER KEY LOGIN
+    // =========================================================
+
+    document
+        .getElementById(
+            "loginOtp"
+        )
+        .addEventListener(
+            "keydown",
+            event => {
+
+                if (
+                    event.key ===
+                    "Enter"
+                )
+                    login();
+
+            }
+        );
+
+
+    // =========================================================
+    // START
+    // =========================================================
+
+    restoreSession();
+
+</script>
+
+
+</body>
+</html>

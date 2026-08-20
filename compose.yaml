@@ -1,0 +1,66 @@
+services:
+
+  gateway:
+    image: nginx:alpine
+
+    container_name: zerotrust_gateway
+
+    ports:
+      - "8080:80"
+
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+
+    depends_on:
+      - api
+
+    networks:
+      - edge_network
+
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: zerotrust_api
+
+    environment:
+      ZEROTRUST_SECRET_KEY: 7rXK4LpEpbU1gxTTHBblNGXafoNAZ5HEEqpeFKBEgBWnmpxZQ0VICQQp551C4Ww2
+      ZEROTRUST_ENCRYPTION_KEY: y7W1sUjni4GfDx3F1IN7-glj1AFqQJlBVdZwBHmoFFs=
+
+    volumes:
+      - zerotrust_data:/app/data
+
+    networks:
+      - edge_network
+      - secure_network
+
+    depends_on:
+      - protected_service
+
+
+  protected_service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.internal
+
+    container_name: zerotrust_protected_service
+
+    networks:
+      - secure_network
+
+
+networks:
+
+  edge_network:
+    driver: bridge
+
+  secure_network:
+    driver: bridge
+    internal: true
+
+
+volumes:
+
+  zerotrust_data:
